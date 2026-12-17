@@ -23,8 +23,12 @@ plugin's Connectors.
 **Claude Code**
 
 ```
-/plugin install finpit --marketplace finpit/finpit-ai-plugin
+/plugin marketplace add finpit/finpit-ai-plugin
+/plugin install finpit@finpit
 ```
+
+Updates: in `/plugin`, open Marketplaces, select finpit and turn on
+auto-update. Without it, run `/plugin marketplace update finpit`.
 
 **Codex and the ChatGPT desktop app**
 
