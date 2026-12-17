@@ -70,4 +70,4 @@ still lists what is missing.
 ## Privacy and support
 
 No key and no customer data is stored in this plugin. Privacy policy:
-https://finpit.at/datenschutz/. Questions: fred@finpit.at.
+https://finpit.at/datenschutz/. Questions: plugin@finpit.at.

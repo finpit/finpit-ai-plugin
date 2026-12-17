@@ -3,7 +3,7 @@
   "description": "The finpit plugin for AI assistants.",
   "owner": {
     "name": "finpit",
-    "email": "fred@finpit.at"
+    "email": "plugin@finpit.at"
   },
   "plugins": [
     {
