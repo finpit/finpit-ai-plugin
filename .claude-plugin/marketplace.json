@@ -1,0 +1,15 @@
+{
+  "name": "finpit",
+  "description": "The finpit plugin for AI assistants.",
+  "owner": {
+    "name": "finpit",
+    "email": "fred@finpit.at"
+  },
+  "plugins": [
+    {
+      "name": "finpit",
+      "source": "./",
+      "description": "Your CFO on steroids. finpit in Claude, ChatGPT, Gemini and other AI assistants: receipts, invoices, quotes and time tracking, by chat."
+    }
+  ]
+}
