@@ -5,12 +5,27 @@ Your CFO on steroids. Connects your AI assistant to
 receipts, write and send quotes and invoices, track time and manage customers
 and vendors, by chat.
 
-It also adds one skill, `finpit-missing-receipts`. The assistant lists the bank payments that have no receipt yet, fetches the
-original invoices from vendor portals in your signed-in browser and uploads
-them to finpit.
+It also adds skills, ready-made workflows for Austrian bookkeeping:
+
+| Skill | What the assistant does |
+| --- | --- |
+| `finpit-month-end` | Prepares the month or quarter: what is missing, unchecked, unpaid or overdue, and questions for your tax advisor. |
+| `finpit-prepare-invoices` | Checks incoming invoices against the document and fills in category, account, service period and VAT breakdown before you review them. |
+| `finpit-eu-purchases` | Explains reverse charge and EU purchases without VAT and sets the treatment. |
+| `finpit-missing-receipts` | Lists bank payments without a receipt, fetches the invoices from vendor portals, your mailbox or a folder, and uploads them. |
+| `finpit-drafts` | Writes quotes and invoices as drafts. |
+| `finpit-invoice-check` | Checks an invoice for the contents § 11 UStG requires. |
+| `finpit-bank-matching` | Suggests which invoice each bank line belongs to. |
+| `finpit-dunning-list` | Lists overdue customer invoices and drafts reminder texts. |
+
+The assistant prepares, checks and drafts; you decide. It never marks an
+invoice reviewed, posts, pays, approves or files a return, and it does not
+issue or send a document to a customer unless you tell it to, for that one
+document. Every change it makes to an invoice shows in finpit as the
+assistant's.
 
 You need a finpit account. You sign in to finpit and to every portal yourself,
-and the assistant shows you its plan before it starts.
+and the assistant shows you its plan before it changes anything.
 
 Anleitung auf Deutsch: https://finpit.at/docs/fehlende-belege-mit-claude/
 
@@ -56,8 +71,8 @@ copilot plugin install finpit/finpit-ai-plugin
 `https://github.com/finpit/finpit-ai-plugin`.
 
 **Any other assistant that takes a remote MCP server:** add
-`https://api.finpit.at/functions/v1/mcp`. If it supports skills, add the folder
-`skills/finpit-missing-receipts` too.
+`https://api.finpit.at/functions/v1/mcp`. If it supports skills, add the folders
+under `skills/` too.
 
 If an assistant cannot sign in to finpit, create an API token in finpit under
 Profile → API & MCP and send it as the header `Authorization: Bearer <token>`.
@@ -65,11 +80,14 @@ Keep the token out of files you share.
 
 ## Permissions
 
-finpit asks what the assistant may do. The skill needs four permissions: read
-bank lines, read invoices, read documents and upload documents.
+finpit asks what the assistant may do. Each skill says which permissions it
+uses and tells you when one is missing; with fewer, it does less. Reading
+alone is enough for the month-end list, the invoice check and the dunning
+list. Changing invoices, drafting quotes and invoices, and linking payments
+each need their own permission.
 
-The skill also needs an assistant that can use your browser. Without one it
-still lists what is missing.
+`finpit-missing-receipts` also needs an assistant that can use your browser,
+your mailbox or your files. Without one it still lists what is missing.
 
 ## Privacy and support
 
