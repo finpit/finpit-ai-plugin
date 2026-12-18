@@ -38,6 +38,7 @@ Call `get_document`. From `invoice`: `counterparty` (country, name), `vat_ids` a
 - **Where from?** The supplier's country; for goods, where they were shipped from.
 - **What does the invoice say?** A note that the recipient owes the tax ("reverse charge", "Steuerschuldnerschaft des Leistungsempfängers", "VAT reverse charged") or that it is an intra-community supply; the supplier's UID; your UID.
 - **Is foreign VAT on it?** Then it is not one of these cases at all.
+- **Has the supplier's UID been checked?** Read `vat_verification` on the counterparty (`get_counterparty`, or `invoice.counterparty`): `status` is `confirmed` (a registry — `source`: VIES, the Swiss register or HMRC — confirmed it, `verified_at` says when), `unconfirmed` (finpit looked, no registry confirmed it; that is unknown, not invalid), `not_checked_yet`, or `no_vat_id`. A `candidate` is a UID typed in this organization and not yet confirmed. Report the status as it stands; never say a UID is valid or invalid yourself, and never run a lookup of your own.
 
 ### 3. Decide the case
 
@@ -68,7 +69,7 @@ If finpit read VAT the document does not show, propose correcting it to what the
 
 For an open question, with the user's agreement, `add_invoice_comment` on the invoice: the facts, the options, what is missing. Comments cannot be edited or deleted.
 
-If the user gives you the supplier's UID and asks you to store it, `update_counterparty` with that value as `vat_id_candidate`. Only a value the user typed or that the document shows; never a guess.
+If the user gives you the supplier's UID and asks you to store it, `update_counterparty` with that value as `vat_id_candidate`. Only a value the user typed or that the document shows; never a guess. The answer's `warnings` says if the UID is your own organization's (`vat_id_own`); the check by the registries comes later and shows in `vat_verification.candidate`.
 
 ### 7. Report
 

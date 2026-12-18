@@ -47,7 +47,7 @@ Go through the reference's list item by item, against the document. Typical gaps
 
 - **No date of the supply or period** (lit. d): finpit flags it when `service_date_derived` is true, because it copied the invoice date. A document that names the month or the period is fine.
 - **Customer's UID missing** on an invoice over the amount in lit. b, where the conditions there apply.
-- **Supplier's UID missing** (lit. i).
+- **Supplier's UID missing** (lit. i), or present but not confirmed: `get_counterparty` shows `vat_verification.status` (`confirmed`, `unconfirmed`, `not_checked_yet`, `no_vat_id`). Only `confirmed` means a registry confirmed it; `unconfirmed` is unknown, not invalid. Say which, and do not guess.
 - **Name or address of the customer** is not your company, or is a private person.
 - **VAT**: rate and amount per rate, and net plus VAT equals gross in each block.
 - **Reverse charge** without the note, or without both UIDs.

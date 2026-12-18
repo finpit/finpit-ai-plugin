@@ -16,7 +16,7 @@ It also adds skills, ready-made workflows for Austrian bookkeeping:
 | `finpit-drafts` | Writes quotes and invoices as drafts. |
 | `finpit-invoice-check` | Checks an invoice for the contents § 11 UStG requires. |
 | `finpit-bank-matching` | Suggests which invoice each bank line belongs to. |
-| `finpit-dunning-list` | Lists overdue customer invoices and drafts reminder texts. |
+| `finpit-dunning-list` | Lists overdue customer invoices, drafts reminder texts and, if you say yes, creates the reminder as a draft in finpit. |
 
 The assistant prepares, checks and drafts; you decide. It never marks an
 invoice reviewed, posts, pays, approves or files a return, and it does not

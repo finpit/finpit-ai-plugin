@@ -26,7 +26,7 @@ Answer in the user's language; in German, use "du". Tool names below are those o
 
 ### 1. The customer
 
-`list_counterparties` with `search` (name or UID). If there are several, ask which. If there is none, offer to create it: `create_counterparty` with `legal_name`, `kind=customer`, and `vat_id` and `fields` (address, email, contact person) only with values the user gave. Show what you will create first.
+`list_counterparties` with `search` (name or UID). If there are several, ask which. If there is none, offer to create it: `create_counterparty` with `legal_name`, `kind=customer`, and `vat_id` and `fields` (address, email, contact person) only with values the user gave. Show what you will create first. If the answer has `warnings` (`vat_id_format`, `vat_id_own`), the UID was not stored: tell the user, and ask for the right one.
 
 `get_counterparty` shows the customer's country and UID. For a customer business outside Austria, ask the user which case applies — an EU business customer for a service (`reverse_charge`), goods delivered to an EU business (`ig_lieferung`), outside the EU (`export` or `not_taxable_abroad`) — and do not decide it yourself. If the user is unsure, it is a question for the Steuerberater, and the draft waits.
 

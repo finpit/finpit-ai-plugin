@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finpit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Your CFO on steroids. finpit in Claude, ChatGPT, Gemini and other AI assistants: receipts, invoices, quotes and time tracking, by chat.",
   "author": {
     "name": "finpit",
